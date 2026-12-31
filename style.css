@@ -1356,29 +1356,43 @@ footer p {
   }
 }
 
-/* =====================================
-   NANAS STUDIO
-===================================== */
+/* =========================================
+   NANAS STUDIO SECTION
+========================================= */
 
 .nanas-section {
+  width: 100%;
   padding: 100px 7%;
   background: #080d18;
   color: #f4f7ff;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
+.nanas-section * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
 .nanas-hero {
-  min-height: 350px;
+  width: 100%;
+  min-height: 360px;
   padding: 55px;
   border-radius: 25px;
   background: linear-gradient(120deg, #101b2d, #1b2940);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 30px;
   overflow: hidden;
 }
 
-.nanas-eyebrow,
-.nanas-section-label {
+.nanas-hero-content {
+  max-width: 600px;
+}
+
+.nanas-eyebrow {
   color: #f6c945;
   font-size: 12px;
   font-weight: 800;
@@ -1386,9 +1400,12 @@ footer p {
 }
 
 .nanas-hero h2 {
-  font-size: clamp(40px, 6vw, 70px);
-  margin: 18px 0 8px;
+  font-family: inherit;
+  font-size: clamp(40px, 6vw, 72px);
   font-weight: 900;
+  line-height: 1.1;
+  margin: 20px 0 12px;
+  color: #f4f7ff;
 }
 
 .nanas-hero h2 span {
@@ -1397,70 +1414,113 @@ footer p {
 
 .nanas-hero p {
   color: #c0cad8;
-  margin-bottom: 28px;
+  font-size: 17px;
+  margin-bottom: 30px;
 }
 
 .nanas-main-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
   background: #f6c945;
   color: #080d18;
-  padding: 13px 22px;
-  border-radius: 9px;
+  border-radius: 10px;
   text-decoration: none;
+  font-size: 14px;
   font-weight: 800;
+  transition: .3s ease;
+}
+
+.nanas-main-btn:hover {
+  background: #ffe17a;
+  transform: translateY(-3px);
+}
+
+.nanas-hero-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
 }
 
 .nanas-pineapple {
-  font-size: 130px;
+  font-size: 140px;
   transform: rotate(12deg);
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.3));
 }
+
+/* INTRO */
 
 .nanas-intro {
   max-width: 650px;
-  margin: 75px auto 55px;
+  margin: 90px auto 65px;
   text-align: center;
 }
 
-.nanas-intro h3,
-.nanas-services-heading h3 {
-  font-size: 32px;
-  margin: 15px 0;
+.nanas-section-label {
+  color: #f6c945;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nanas-intro h3 {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  margin: 18px 0 15px;
 }
 
 .nanas-intro p {
   color: #92a2b8;
+  font-size: 15px;
   line-height: 1.8;
 }
+
+/* SERVICE HEADING */
 
 .nanas-services-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.nanas-services-heading h3 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
 }
 
 .nanas-services-heading span {
   color: #f6c945;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
 }
+
+/* SERVICE CARDS */
 
 .nanas-service-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .nanas-service-card {
+  position: relative;
+  padding: 27px 23px;
+  min-width: 0;
   background: #101b2d;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.09);
   border-radius: 18px;
-  padding: 25px;
   transition: .3s ease;
 }
 
 .nanas-service-card:hover {
   transform: translateY(-7px);
   border-color: #f6c945;
+  box-shadow: 0 15px 35px rgba(0,0,0,.2);
 }
 
 .nanas-card-number {
@@ -1470,124 +1530,218 @@ footer p {
 }
 
 .nanas-service-icon {
-  font-size: 35px;
-  margin: 25px 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 25px 0 20px;
+  background: rgba(246,201,69,.12);
+  border-radius: 15px;
+  font-size: 29px;
 }
 
 .nanas-service-card h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
+  color: #f4f7ff;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 12px;
 }
 
 .nanas-service-card p {
   color: #92a2b8;
   font-size: 13px;
-  line-height: 1.7;
-  min-height: 65px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+  min-height: 70px;
 }
 
 .nanas-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
   border: none;
   background: transparent;
   color: #f6c945;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
-  padding: 12px 0;
+  transition: .3s ease;
 }
+
+.nanas-detail-btn:hover {
+  gap: 14px;
+  color: #ffe17a;
+}
+
+/* DETAIL PANEL */
 
 .nanas-detail-panel {
   position: relative;
   margin-top: 35px;
-  padding: 35px;
-  border: 1px solid #f6c945;
-  border-radius: 18px;
+  padding: 40px;
   background: #101b2d;
+  border: 1px solid #f6c945;
+  border-radius: 20px;
+  animation: nanasFadeIn .4s ease;
+}
+
+.nanas-detail-panel[hidden] {
+  display: none !important;
 }
 
 .nanas-detail-panel h3 {
-  font-size: 28px;
-  margin: 15px 0;
+  color: #f4f7ff;
+  font-size: 30px;
+  font-weight: 800;
+  margin: 18px 0 12px;
 }
 
 .nanas-detail-panel p {
   color: #aab8ca;
+  font-size: 14px;
   line-height: 1.8;
 }
 
 .nanas-detail-close {
   position: absolute;
-  top: 15px;
-  right: 20px;
+  top: 18px;
+  right: 22px;
+  width: 35px;
+  height: 35px;
   border: none;
-  background: transparent;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
   color: white;
-  font-size: 28px;
+  font-size: 24px;
   cursor: pointer;
 }
 
 .nanas-detail-information {
-  margin: 25px 0;
+  margin: 28px 0;
+  padding: 20px;
+  background: rgba(255,255,255,.04);
+  border-radius: 12px;
 }
 
 .nanas-detail-information small {
   color: #92a2b8;
+  font-size: 12px;
 }
 
 .nanas-detail-information h4 {
   color: #f6c945;
-  font-size: 25px;
-  margin-top: 8px;
+  font-size: 26px;
+  margin: 8px 0 0;
 }
+
+/* ACTION BUTTONS */
 
 .nanas-order-btn,
 .nanas-question-btn {
-  padding: 13px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 22px;
   border-radius: 9px;
-  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 800;
+  cursor: pointer;
+  transition: .3s ease;
   margin: 5px 8px 5px 0;
 }
 
 .nanas-order-btn {
   background: #f6c945;
-  color: #080d18;
   border: 1px solid #f6c945;
+  color: #080d18;
+}
+
+.nanas-order-btn:hover {
+  background: #ffe17a;
+  transform: translateY(-3px);
 }
 
 .nanas-question-btn {
   background: transparent;
-  color: white;
   border: 1px solid #66758b;
+  color: #f4f7ff;
 }
 
+.nanas-question-btn:hover {
+  border-color: #f6c945;
+  color: #f6c945;
+}
+
+/* BOTTOM BANNER */
+
 .nanas-bottom-banner {
+  margin-top: 85px;
+  padding: 55px 25px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #101b2d, #1b2940);
   text-align: center;
-  margin-top: 75px;
-  padding: 45px 20px;
-  border-radius: 20px;
-  background: #101b2d;
 }
 
 .nanas-bottom-banner h3 {
-  font-size: 30px;
+  color: #f4f7ff;
+  font-size: 32px;
+  font-weight: 900;
+  margin: 0 0 12px;
 }
 
 .nanas-bottom-banner p {
   color: #92a2b8;
-  margin: 12px 0 22px;
+  margin-bottom: 25px;
 }
 
 .nanas-bottom-banner a {
-  color: #f6c945;
-  font-weight: 800;
+  display: inline-block;
+  color: #080d18;
+  background: #f6c945;
+  padding: 13px 23px;
+  border-radius: 9px;
   text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .3s ease;
 }
 
-@media (max-width: 900px) {
+.nanas-bottom-banner a:hover {
+  background: #ffe17a;
+  transform: translateY(-3px);
+}
+
+/* ANIMATION */
+
+@keyframes nanasFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
   .nanas-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .nanas-hero {
+    padding: 40px;
+  }
 }
+
+/* MOBILE */
 
 @media (max-width: 600px) {
   .nanas-section {
@@ -1595,19 +1749,60 @@ footer p {
   }
 
   .nanas-hero {
-    padding: 30px;
+    min-height: 280px;
+    padding: 30px 24px;
+  }
+
+  .nanas-hero h2 {
+    font-size: 38px;
+  }
+
+  .nanas-hero p {
+    font-size: 14px;
   }
 
   .nanas-pineapple {
     font-size: 65px;
   }
 
-  .nanas-service-grid {
-    grid-template-columns: 1fr;
+  .nanas-hero-decoration {
+    min-width: auto;
   }
 
-  .nanas-intro h3,
+  .nanas-intro {
+    margin: 65px auto 45px;
+  }
+
   .nanas-services-heading h3 {
     font-size: 25px;
+  }
+
+  .nanas-service-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .nanas-service-card {
+    padding: 23px;
+  }
+
+  .nanas-service-card p {
+    min-height: auto;
+  }
+
+  .nanas-detail-panel {
+    padding: 28px 22px;
+  }
+
+  .nanas-detail-panel h3 {
+    font-size: 25px;
+  }
+
+  .nanas-bottom-banner {
+    padding: 40px 20px;
+  }
+
+  .nanas-bottom-banner h3 {
+    font-size: 27px;
   }
 }
