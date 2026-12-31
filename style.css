@@ -1355,3 +1355,259 @@ footer p {
     font-size: 25px;
   }
 }
+
+/* =====================================
+   NANAS STUDIO
+===================================== */
+
+.nanas-section {
+  padding: 100px 7%;
+  background: #080d18;
+  color: #f4f7ff;
+}
+
+.nanas-hero {
+  min-height: 350px;
+  padding: 55px;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #101b2d, #1b2940);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.nanas-eyebrow,
+.nanas-section-label {
+  color: #f6c945;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nanas-hero h2 {
+  font-size: clamp(40px, 6vw, 70px);
+  margin: 18px 0 8px;
+  font-weight: 900;
+}
+
+.nanas-hero h2 span {
+  color: #f6c945;
+}
+
+.nanas-hero p {
+  color: #c0cad8;
+  margin-bottom: 28px;
+}
+
+.nanas-main-btn {
+  display: inline-block;
+  background: #f6c945;
+  color: #080d18;
+  padding: 13px 22px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.nanas-pineapple {
+  font-size: 130px;
+  transform: rotate(12deg);
+}
+
+.nanas-intro {
+  max-width: 650px;
+  margin: 75px auto 55px;
+  text-align: center;
+}
+
+.nanas-intro h3,
+.nanas-services-heading h3 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.nanas-intro p {
+  color: #92a2b8;
+  line-height: 1.8;
+}
+
+.nanas-services-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.nanas-services-heading span {
+  color: #f6c945;
+  font-weight: 700;
+}
+
+.nanas-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nanas-service-card {
+  background: #101b2d;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  padding: 25px;
+  transition: .3s ease;
+}
+
+.nanas-service-card:hover {
+  transform: translateY(-7px);
+  border-color: #f6c945;
+}
+
+.nanas-card-number {
+  color: #f6c945;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.nanas-service-icon {
+  font-size: 35px;
+  margin: 25px 0 15px;
+}
+
+.nanas-service-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.nanas-service-card p {
+  color: #92a2b8;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 65px;
+}
+
+.nanas-detail-btn {
+  border: none;
+  background: transparent;
+  color: #f6c945;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 12px 0;
+}
+
+.nanas-detail-panel {
+  position: relative;
+  margin-top: 35px;
+  padding: 35px;
+  border: 1px solid #f6c945;
+  border-radius: 18px;
+  background: #101b2d;
+}
+
+.nanas-detail-panel h3 {
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+.nanas-detail-panel p {
+  color: #aab8ca;
+  line-height: 1.8;
+}
+
+.nanas-detail-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.nanas-detail-information {
+  margin: 25px 0;
+}
+
+.nanas-detail-information small {
+  color: #92a2b8;
+}
+
+.nanas-detail-information h4 {
+  color: #f6c945;
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.nanas-order-btn,
+.nanas-question-btn {
+  padding: 13px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 800;
+  margin: 5px 8px 5px 0;
+}
+
+.nanas-order-btn {
+  background: #f6c945;
+  color: #080d18;
+  border: 1px solid #f6c945;
+}
+
+.nanas-question-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #66758b;
+}
+
+.nanas-bottom-banner {
+  text-align: center;
+  margin-top: 75px;
+  padding: 45px 20px;
+  border-radius: 20px;
+  background: #101b2d;
+}
+
+.nanas-bottom-banner h3 {
+  font-size: 30px;
+}
+
+.nanas-bottom-banner p {
+  color: #92a2b8;
+  margin: 12px 0 22px;
+}
+
+.nanas-bottom-banner a {
+  color: #f6c945;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .nanas-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .nanas-section {
+    padding: 65px 5%;
+  }
+
+  .nanas-hero {
+    padding: 30px;
+  }
+
+  .nanas-pineapple {
+    font-size: 65px;
+  }
+
+  .nanas-service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nanas-intro h3,
+  .nanas-services-heading h3 {
+    font-size: 25px;
+  }
+}

@@ -382,3 +382,119 @@ document.addEventListener("keydown", (e) => {
   }
 
 });
+
+// ==========================================
+// NANAS STUDIO - DETAIL LAYANAN
+// ==========================================
+
+const nanasServices = {
+  cv: {
+    title: "CV & Resume",
+    price: "Rp35.000",
+    description: "Pembuatan CV profesional dengan desain menarik dan rapi."
+  },
+
+  ppt: {
+    title: "PowerPoint",
+    price: "Rp30.000 - 80.000",
+    description: "Pembuatan presentasi dengan tampilan menarik dan terstruktur max 50 slide."
+  },
+
+  design: {
+    title: "Desain Kreatif",
+    price: "Rp25.000 - 35.000",
+    description: "Layanan desain poster, konten sosial media, dan kebutuhan visual."
+  },
+
+  web: {
+    title: "Web Sederhana without login",
+    price: "Rp50.000 - 70.000",
+    description: "Pembuatan website sederhana dengan tampilan menarik max 5 halaman."
+  }
+};
+
+const nanasDetailButtons = document.querySelectorAll("[data-service]");
+const nanasDetailPanel = document.getElementById("nanasDetailPanel");
+
+nanasDetailButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const service = nanasServices[button.dataset.service];
+
+    if (!service || !nanasDetailPanel) return;
+
+    document.getElementById("nanasDetailTitle").textContent = service.title;
+    document.getElementById("nanasDetailPrice").textContent = service.price;
+    document.getElementById("nanasDetailDescription").textContent = service.description;
+
+    nanasDetailPanel.hidden = false;
+    nanasDetailPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+});
+
+const nanasClose = document.getElementById("nanasDetailClose");
+
+if (nanasClose) {
+  nanasClose.addEventListener("click", () => {
+    nanasDetailPanel.hidden = true;
+  });
+}
+
+// ==========================================
+// NANAS STUDIO - ORDER & TANYA
+// ==========================================
+
+const nanasOrderBtn = document.getElementById("nanasOrderBtn");
+const nanasQuestionBtn = document.getElementById("nanasQuestionBtn");
+
+const nanasInstagram = "https://ig.me/m/ynz.io";
+
+let nanasStatus = document.createElement("p");
+nanasStatus.style.color = "#f6c945";
+nanasStatus.style.marginTop = "15px";
+
+if (nanasDetailPanel) {
+  nanasDetailPanel.appendChild(nanasStatus);
+}
+
+function nanasSendMessage(type) {
+  const serviceTitle = document.getElementById("nanasDetailTitle");
+
+  if (!serviceTitle) return;
+
+  const serviceName = serviceTitle.textContent.trim();
+
+  const message = type === "order"
+    ? `Halo NANAS STUDIO! Saya ingin order layanan ${serviceName}. Boleh minta informasi lebih lanjut?`
+    : `Halo NANAS STUDIO! Saya ingin bertanya mengenai layanan ${serviceName}.`;
+
+  // Salin pesan
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(message)
+      .then(() => {
+        nanasStatus.textContent = "✓ Pesan berhasil disalin! Tempel di DM Instagram.";
+      })
+      .catch(() => {
+        nanasStatus.textContent = "Silakan salin pesan ini: " + message;
+      });
+  } else {
+    nanasStatus.textContent = "Salin pesan ini: " + message;
+  }
+
+  // Buka Instagram
+  window.open(nanasInstagram, "_blank");
+}
+
+if (nanasOrderBtn) {
+  nanasOrderBtn.addEventListener("click", () => {
+    nanasSendMessage("order");
+  });
+}
+
+if (nanasQuestionBtn) {
+  nanasQuestionBtn.addEventListener("click", () => {
+    nanasSendMessage("question");
+  });
+}
