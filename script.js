@@ -396,7 +396,7 @@ const nanasServices = {
 
   ppt: {
     title: "PowerPoint",
-    price: "Rp30.000 - 80.000",
+    price: "Rp10.000 - 80.000",
     description: "Pembuatan presentasi dengan tampilan menarik dan terstruktur max 50 slide."
   },
 
