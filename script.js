@@ -402,8 +402,8 @@ const nanasServices = {
 
   design: {
     title: "Desain Kreatif",
-    price: "Rp25.000 - 35.000",
-    description: "Layanan desain poster, konten sosial media, dan kebutuhan visual."
+    price: "Rp25.000 - 45.000",
+description: "Layanan desain poster dan kebutuhan visual."
   },
 
   web: {
